@@ -52,7 +52,7 @@ func spirvOptions(deviceAPIVersion uint32, ext *extendedFeatureSupport) spirv.Op
 		ForcePointSize: true,
 		BoundsCheckPolicies: backend.BoundsCheckPolicies{
 			Index:        backend.BoundsCheckRestrict,
-			Buffer:       checkedUnless(ext.robustBufferAccess2()),
+			Buffer:       backend.BoundsCheckUnchecked, // Android bring-up: Adreno crashes on naga's Restrict check
 			ImageLoad:    checkedUnless(ext.robustImageAccess()),
 			BindingArray: backend.BoundsCheckUnchecked,
 		},
