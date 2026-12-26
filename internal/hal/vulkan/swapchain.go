@@ -1548,6 +1548,12 @@ func vkCreateImageViewSwapchain(d *Device, createInfo *vk.ImageViewCreateInfo, _
 }
 
 func vkDestroyImageViewSwapchain(d *Device, view vk.ImageView, _ *vk.AllocationCallbacks) {
+	// Framebuffers cached against this view must not outlive it: a later
+	// swapchain's image view can reuse the handle, and the cache would then
+	// render into a framebuffer that still points at the destroyed image.
+	if d.renderPassCache != nil {
+		d.renderPassCache.InvalidateFramebuffer(view)
+	}
 	d.cmds.DestroyImageView(d.handle, view, nil)
 }
 
